@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaupal — Highway ka Zaika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-night:#15100b;
+    --bg-night-2:#1e1710;
+    --bg-card:#271e15;
+    --bg-card-2:#2f2419;
+    --marigold:#e8a93b;
+    --marigold-dim:#a97c2c;
+    --tandoor:#d6472e;
+    --tandoor-dim:#9c3320;
+    --chutney:#7c9a56;
+    --steel:#9c9186;
+    --cream:#f3e9d2;
+    --cream-dim:#c9bda0;
+    --line:rgba(243,233,210,0.12);
+    --shadow-deep: 0 20px 50px rgba(0,0,0,0.55);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-night);
+    color:var(--cream);
+    font-family:'Mukta',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Baloo 2',cursive;}
+  .mono{font-family:'Space Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:'Mukta',sans-serif;cursor:pointer;border:none;}
+  ::selection{background:var(--tandoor);color:var(--cream);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:200;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 5%;
+    background:linear-gradient(180deg, rgba(21,16,11,0.95), rgba(21,16,11,0.75) 70%, transparent);
+    backdrop-filter:blur(6px);
+  }
+  .logo{font-size:1.6rem;font-weight:800;color:var(--marigold);letter-spacing:1px;}
+  .logo span{color:var(--tandoor);}
+  .nav-links{display:flex;gap:28px;align-items:center;}
+  .nav-links a{font-size:0.95rem;font-weight:600;color:var(--cream-dim);transition:color .2s;position:relative;}
+  .nav-links a:hover{color:var(--marigold);}
+  .nav-links a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--marigold); outline-offset:3px;
+  }
+  .nav-cta{
+    background:var(--tandoor);color:var(--cream);padding:9px 18px;border-radius:6px;
+    font-weight:700;font-size:0.9rem;box-shadow:0 4px 14px rgba(214,71,46,0.35);
+  }
+  .nav-toggle{display:none;background:none;color:var(--cream);font-size:1.6rem;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;align-items:flex-end;
+    background:
+      radial-gradient(ellipse at 50% -10%, #2a2015 0%, transparent 55%),
+      linear-gradient(180deg, #0f0b07 0%, #191209 55%, #221a10 100%);
+    perspective:1200px;overflow:hidden;
+  }
+  .stars{position:absolute;inset:0;}
+  .star{position:absolute;width:2px;height:2px;background:var(--cream);border-radius:50%;opacity:0.5;animation:twinkle 3s ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.8}}
+
+  .powerline{
+    position:absolute;top:8%;left:0;right:0;height:180px;z-index:5;
+    display:flex;justify-content:center;
+  }
+  .wire-wrap{
+    position:relative;width:92%;max-width:1100px;height:100%;
+    transform-style:preserve-3d;
+  }
+  .wire{
+    position:absolute;left:0;right:0;top:20px;height:2px;background:rgba(243,233,210,0.25);
+    border-radius:50%;
+  }
+  .bulbs{position:absolute;left:0;right:0;top:20px;display:flex;justify-content:space-between;padding:0 2%;
+    animation:sway 6s ease-in-out infinite;transform-origin:top center;}
+  @keyframes sway{0%,100%{transform:rotate(-1.2deg);}50%{transform:rotate(1.2deg);}}
+  .bulb{
+    width:14px;height:18px;border-radius:50% 50% 60% 60%;
+    background:radial-gradient(circle at 40% 35%, #fff6d8, var(--marigold) 65%, var(--marigold-dim));
+    box-shadow:0 0 10px 3px rgba(232,169,59,0.55);
+    margin-top:6px;animation:flicker 2.4s ease-in-out infinite;
+  }
+  .bulb:nth-child(3n){animation-delay:.4s}
+  .bulb:nth-child(4n){animation-delay:.9s}
+  .bulb:nth-child(5n){animation-delay:1.3s}
+  @keyframes flicker{0%,100%{opacity:1;transform:scale(1);}45%{opacity:.75;transform:scale(.94);}50%{opacity:1;}}
+
+  .signboard-wrap{
+    position:absolute;top:22%;left:50%;z-index:6;
+    transform:translateX(-50%);
+    transform-style:preserve-3d;
+  }
+  .chain{width:2px;height:34px;background:var(--steel);margin:0 auto;}
+  .signboard{
+    margin-top:-2px;
+    background:linear-gradient(160deg,#3a2c1a,#241a0e);
+    border:3px solid var(--marigold-dim);
+    border-radius:8px;
+    padding:14px 34px;
+    box-shadow:var(--shadow-deep), inset 0 0 20px rgba(0,0,0,0.4);
+    animation:board-sway 5s ease-in-out infinite;
+    transform-origin:top center;
+  }
+  @keyframes board-sway{0%,100%{transform:rotate(-2deg);}50%{transform:rotate(2deg);}}
+  .signboard h1{
+    font-size:clamp(2.2rem,6vw,4.2rem);color:var(--marigold);
+    text-shadow:2px 2px 0 var(--tandoor-dim), 0 0 24px rgba(232,169,59,0.3);
+    letter-spacing:2px;text-align:center;white-space:nowrap;
+  }
+  .signboard .sub{
+    text-align:center;color:var(--cream-dim);font-size:0.85rem;font-weight:600;
+    letter-spacing:3px;text-transform:uppercase;margin-top:2px;
+  }
+
+  .tandoor-rig{
+    position:absolute;bottom:0;left:8%;width:150px;height:150px;z-index:4;
+    display:none;
+  }
+  @media(min-width:700px){.tandoor-rig{display:block;}}
+  .tandoor-pot{
+    position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+    width:110px;height:80px;border-radius:50% 50% 20% 20% / 60% 60% 20% 20%;
+    background:linear-gradient(180deg,#4a2f1c,#2b1a0e);
+    box-shadow:inset 0 -10px 20px rgba(0,0,0,0.5), 0 10px 30px rgba(0,0,0,0.6);
+  }
+  .tandoor-glow{
+    position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+    width:60px;height:20px;border-radius:50%;
+    background:radial-gradient(circle, var(--tandoor) 0%, var(--tandoor-dim) 60%, transparent 75%);
+    filter:blur(2px);animation:embers 1.6s ease-in-out infinite;
+  }
+  @keyframes embers{0%,100%{opacity:.7;transform:translateX(-50%) scale(1);}50%{opacity:1;transform:translateX(-50%) scale(1.15);}}
+  .smoke-field{position:absolute;bottom:70px;left:50%;width:4px;height:4px;}
+  .smoke{
+    position:absolute;bottom:0;left:0;
+    width:16px;height:16px;border-radius:50%;
+    background:radial-gradient(circle, rgba(230,220,200,0.35), transparent 70%);
+    animation:rise 4s ease-in forwards;
+  }
+  @keyframes rise{
+    0%{transform:translate(0,0) scale(0.6);opacity:.55;}
+    100%{transform:translate(var(--drift,20px),-220px) scale(2.4);opacity:0;}
+  }
+
+  .truck-silhouette{
+    position:absolute;bottom:0;right:0;width:46%;max-width:520px;height:38%;z-index:3;
+    opacity:0.9;
+  }
+  .truck-silhouette svg{width:100%;height:100%;display:block;}
+
+  .hero-content{
+    position:relative;z-index:10;width:100%;
+    padding:0 6% 8%;
+    display:flex;flex-direction:column;gap:18px;
+    align-items:flex-start;
+  }
+  .hero-content p{
+    max-width:520px;color:var(--cream-dim);font-size:1.05rem;line-height:1.6;
+  }
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;}
+  .btn-primary, .btn-ghost{
+    padding:14px 26px;border-radius:8px;font-weight:700;font-size:1rem;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{
+    background:var(--tandoor);color:var(--cream);
+    box-shadow:0 8px 24px rgba(214,71,46,0.4);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(214,71,46,0.5);}
+  .btn-ghost{
+    background:transparent;border:2px solid var(--marigold-dim);color:var(--marigold);
+  }
+  .btn-ghost:hover{background:rgba(232,169,59,0.1);transform:translateY(-3px);}
+  .scroll-cue{
+    position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+    color:var(--cream-dim);font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:6px;z-index:10;
+  }
+  .scroll-cue::after{
+    content:'';width:1px;height:26px;background:var(--cream-dim);
+    animation:scrolldown 1.6s ease-in-out infinite;
+  }
+  @keyframes scrolldown{0%{opacity:0;transform:scaleY(0);transform-origin:top;}50%{opacity:1;transform:scaleY(1);transform-origin:top;}100%{opacity:0;transform:scaleY(1);transform-origin:bottom;}}
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:90px 6%;position:relative;}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .eyebrow{
+    font-family:'Space Mono',monospace;color:var(--tandoor);font-size:0.8rem;
+    letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;display:block;
+  }
+  .section-head h2{font-size:clamp(1.8rem,4vw,2.8rem);color:var(--marigold);margin-bottom:12px;}
+  .section-head p{color:var(--cream-dim);font-size:1.02rem;line-height:1.6;}
+
+  /* ---------- MENU ---------- */
+  #menu{background:var(--bg-night-2);}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;}
+  .tab{
+    padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);
+    background:var(--bg-card);color:var(--cream-dim);font-weight:600;font-size:0.92rem;
+    transition:all .2s ease;
+  }
+  .tab:hover{border-color:var(--marigold-dim);color:var(--cream);}
+  .tab.active{background:var(--marigold);color:#221a0e;border-color:var(--marigold);}
+
+  .menu-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;
+    perspective:1000px;
+  }
+  .thali-card{
+    background:linear-gradient(160deg,var(--bg-card-2),var(--bg-card));
+    border:1px solid var(--line);border-radius:14px;padding:22px;
+    transform-style:preserve-3d;transition:transform .12s ease, box-shadow .12s ease;
+    will-change:transform;
+  }
+  .thali-card:hover{box-shadow:var(--shadow-deep);}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
+  .card-emoji{
+    font-size:2.4rem;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,0.5));
+    transform:translateZ(30px);
+  }
+  .card-price{font-family:'Space Mono',monospace;font-weight:700;color:var(--marigold);font-size:1.1rem;transform:translateZ(20px);}
+  .thali-card h3{font-size:1.15rem;color:var(--cream);margin-bottom:6px;transform:translateZ(20px);}
+  .thali-card p{font-size:0.88rem;color:var(--cream-dim);line-height:1.5;margin-bottom:16px;min-height:40px;transform:translateZ(15px);}
+  .add-btn{
+    width:100%;padding:10px;border-radius:8px;background:transparent;
+    border:1.5px solid var(--chutney);color:var(--chutney);font-weight:700;font-size:0.9rem;
+    transition:all .18s ease;transform:translateZ(20px);
+  }
+  .add-btn:hover{background:var(--chutney);color:#15100b;}
+  .qty-row{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--chutney);border-radius:8px;padding:6px 10px;transform:translateZ(20px);
+  }
+  .qty-row button{background:none;color:#15100b;font-size:1.1rem;font-weight:800;width:26px;}
+  .qty-row span{color:#15100b;font-weight:700;font-family:'Space Mono',monospace;}
+
+  /* ---------- RESERVE ---------- */
+  #reserve{background:var(--bg-night);}
+  .parchi-wrap{display:flex;gap:48px;flex-wrap:wrap;align-items:flex-start;}
+  .parchi{
+    flex:1 1 420px;background:var(--cream);color:#241a0e;border-radius:4px;
+    padding:36px;position:relative;box-shadow:var(--shadow-deep);
+    background-image: repeating-linear-gradient(transparent, transparent 33px, rgba(36,26,14,0.08) 34px);
+    transform:rotate(-1deg);
+  }
+  .parchi::before{
+    content:'BOOKING SLIP No. 047';position:absolute;top:-14px;left:26px;
+    background:var(--tandoor);color:var(--cream);font-family:'Space Mono',monospace;
+    font-size:0.72rem;padding:4px 10px;border-radius:4px;letter-spacing:1px;
+  }
+  .parchi h3{font-family:'Baloo 2';font-size:1.4rem;margin-bottom:20px;color:#241a0e;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:0.82rem;font-weight:700;margin-bottom:5px;color:#5a4a30;}
+  .field input, .field select{
+    width:100%;padding:10px 12px;border:none;border-bottom:2px solid #5a4a30;
+    background:transparent;font-family:'Mukta';font-size:0.98rem;color:#241a0e;
+  }
+  .field input:focus, .field select:focus{outline:none;border-bottom-color:var(--tandoor);}
+  .row-2{display:flex;gap:16px;}
+  .row-2 .field{flex:1;}
+  .seat-choice{display:flex;gap:10px;margin-top:6px;}
+  .seat-choice button{
+    flex:1;padding:10px;border-radius:6px;border:1.5px solid #5a4a30;background:transparent;
+    color:#241a0e;font-weight:700;font-size:0.85rem;
+  }
+  .seat-choice button.active{background:#241a0e;color:var(--cream);}
+  .parchi-submit{
+    margin-top:8px;width:100%;padding:13px;background:var(--tandoor);color:var(--cream);
+    border-radius:6px;font-weight:800;font-size:1rem;
+  }
+  .reserve-side{flex:1 1 280px;color:var(--cream-dim);}
+  .reserve-side h4{color:var(--marigold);font-size:1.1rem;margin-bottom:10px;font-family:'Baloo 2';}
+  .reserve-side ul{list-style:none;line-height:2.1;}
+  .reserve-side li::before{content:'— ';color:var(--tandoor);}
+
+  /* ---------- CART FAB ---------- */
+  .cart-fab{
+    position:fixed;bottom:26px;right:26px;z-index:300;
+    width:60px;height:60px;border-radius:50%;background:var(--tandoor);
+    color:var(--cream);font-size:1.5rem;box-shadow:0 8px 24px rgba(214,71,46,0.5);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cart-badge{
+    position:absolute;top:-4px;right:-4px;background:var(--marigold);color:#241a0e;
+    font-family:'Space Mono';font-size:0.7rem;font-weight:700;
+    width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  }
+  .cart-drawer{
+    position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100%;z-index:400;
+    background:var(--bg-card);box-shadow:-10px 0 40px rgba(0,0,0,0.5);
+    transition:right .3s ease;display:flex;flex-direction:column;
+  }
+  .cart-drawer.open{right:0;}
+  .cart-head{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--line);}
+  .cart-head h3{color:var(--marigold);font-family:'Baloo 2';font-size:1.3rem;}
+  .cart-close{background:none;color:var(--cream);font-size:1.4rem;}
+  .cart-items{flex:1;overflow-y:auto;padding:16px 20px;}
+  .cart-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line);}
+  .cart-item .ci-name{font-weight:600;font-size:0.94rem;}
+  .cart-item .ci-price{font-family:'Space Mono';color:var(--cream-dim);font-size:0.82rem;}
+  .cart-item .ci-controls{display:flex;align-items:center;gap:8px;}
+  .cart-item .ci-controls button{background:var(--bg-card-2);color:var(--cream);width:24px;height:24px;border-radius:5px;}
+  .cart-empty{color:var(--cream-dim);text-align:center;padding:40px 0;font-size:0.9rem;}
+  .cart-summary{padding:20px;border-top:1px solid var(--line);}
+  .sum-row{display:flex;justify-content:space-between;font-size:0.9rem;color:var(--cream-dim);margin-bottom:6px;font-family:'Space Mono';}
+  .sum-row.total{color:var(--marigold);font-weight:700;font-size:1.1rem;margin-top:8px;}
+  .checkout-btn{width:100%;margin-top:14px;padding:14px;background:var(--tandoor);color:var(--cream);border-radius:8px;font-weight:800;}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:350;opacity:0;pointer-events:none;transition:opacity .3s;}
+  .overlay.show{opacity:1;pointer-events:auto;}
+
+  /* ---------- CHACHA CHAT ---------- */
+  .chacha-fab{
+    position:fixed;bottom:26px;left:26px;z-index:300;
+    background:var(--marigold);color:#241a0e;padding:12px 18px 12px 14px;border-radius:999px;
+    display:flex;align-items:center;gap:8px;font-weight:800;font-size:0.92rem;
+    box-shadow:0 8px 24px rgba(232,169,59,0.4);
+  }
+  .chacha-window{
+    position:fixed;bottom:96px;left:26px;width:340px;max-width:88vw;height:440px;z-index:400;
+    background:var(--bg-card);border-radius:14px;box-shadow:var(--shadow-deep);
+    display:flex;flex-direction:column;overflow:hidden;
+    transform:scale(0.9) translateY(20px);opacity:0;pointer-events:none;transition:all .2s ease;
+  }
+  .chacha-window.open{transform:scale(1) translateY(0);opacity:1;pointer-events:auto;}
+  .chacha-head{background:var(--marigold);color:#241a0e;padding:14px 18px;font-weight:800;display:flex;justify-content:space-between;align-items:center;}
+  .chacha-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
+  .msg{max-width:82%;padding:9px 13px;border-radius:12px;font-size:0.88rem;line-height:1.45;}
+  .msg.bot{background:var(--bg-card-2);color:var(--cream);align-self:flex-start;border-bottom-left-radius:2px;}
+  .msg.user{background:var(--tandoor);color:var(--cream);align-self:flex-end;border-bottom-right-radius:2px;}
+  .chacha-input{display:flex;border-top:1px solid var(--line);}
+  .chacha-input input{flex:1;background:none;border:none;padding:12px 14px;color:var(--cream);font-size:0.9rem;}
+  .chacha-input button{background:var(--tandoor);color:var(--cream);padding:0 18px;font-weight:700;}
+  .typing{display:flex;gap:4px;padding:4px 0;}
+  .typing span{width:6px;height:6px;background:var(--cream-dim);border-radius:50%;animation:bounce 1.2s infinite;}
+  .typing span:nth-child(2){animation-delay:.2s;}
+  .typing span:nth-child(3){animation-delay:.4s;}
+  @keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.4;}30%{transform:translateY(-5px);opacity:1;}}
+
+  /* ---------- TOAST ---------- */
+  .toast{
+    position:fixed;top:24px;left:50%;transform:translateX(-50%) translateY(-120%);
+    background:var(--marigold);color:#241a0e;padding:14px 24px;border-radius:8px;
+    font-weight:700;z-index:500;box-shadow:var(--shadow-deep);transition:transform .35s ease;
+    max-width:90vw;text-align:center;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);}
+
+  footer{
+    background:var(--bg-night-2);padding:50px 6% 30px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;
+  }
+  footer .f-logo{font-family:'Baloo 2';font-size:1.4rem;color:var(--marigold);margin-bottom:8px;}
+  footer p, footer li{color:var(--cream-dim);font-size:0.9rem;line-height:1.8;}
+  footer ul{list-style:none;}
+  .f-bottom{width:100%;text-align:center;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--steel);font-size:0.8rem;}
+
+  @media(max-width:640px){
+    .nav-links{position:fixed;top:64px;left:0;right:0;background:var(--bg-night-2);flex-direction:column;padding:20px;display:none;gap:18px;border-bottom:1px solid var(--line);}
+    .nav-links.open{display:flex;}
+    .nav-toggle{display:block;}
+    .parchi{transform:none;}
+    .row-2{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">CHAU<span>PAL</span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#menu">Menu</a>
+    <a href="#reserve">Book a Table</a>
+    <a href="#" onclick="openChacha();return false;">Chacha se Poocho</a>
+    <a href="#" class="nav-cta" onclick="openCart();return false;">Order Karo</a>
+  </div>
+  <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+</nav>
+
+<section class="hero">
+  <div class="stars" id="stars"></div>
+
+  <div class="powerline">
+    <div class="wire-wrap">
+      <div class="bulbs" id="bulbRow"></div>
+    </div>
+  </div>
+
+  <div class="signboard-wrap">
+    <div class="chain"></div>
+    <div class="signboard">
+      <h1>CHAUPAL</h1>
+      <div class="sub">Highway ka Zaika · Dil se Dhaba</div>
+    </div>
+  </div>
+
+  <div class="tandoor-rig">
+    <div class="smoke-field" id="smokeField"></div>
+    <div class="tandoor-pot"></div>
+    <div class="tandoor-glow"></div>
+  </div>
+
+  <div class="truck-silhouette">
+    <svg viewBox="0 0 400 200" preserveAspectRatio="xMaxYMax meet">
+      <rect x="40" y="90" width="320" height="70" fill="#0c0906"/>
+      <rect x="60" y="50" width="120" height="45" fill="#0c0906"/>
+      <circle cx="110" cy="165" r="20" fill="#0c0906"/>
+      <circle cx="310" cy="165" r="20" fill="#0c0906"/>
+      <circle cx="110" cy="165" r="8" fill="#1e1710"/>
+      <circle cx="310" cy="165" r="8" fill="#1e1710"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <p class="eyebrow" style="color:var(--tandoor)">ROADSIDE SINCE FOREVER</p>
+    <p>Garam garam parathe, kadak chai, aur woh tadka jo sirf highway ke dhabe pe milta hai. Charpai pe baitho, order lagao, aur zaika lo Chaupal ka.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Menu Dekho</button>
+      <button class="btn-ghost" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Book a Table</button>
+    </div>
+  </div>
+  <div class="scroll-cue">Neeche Scroll Karo</div>
+</section>
+
+<section id="menu">
+  <div class="section-head">
+    <span class="eyebrow">ZAIKA MENU</span>
+    <h2>Kya Khaoge Aaj?</h2>
+    <p>Chaat se lekar tandoor tak — sab kuch taaza, sab kuch tez aanch pe.</p>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section id="reserve">
+  <div class="section-head">
+    <span class="eyebrow">TABLE BOOKING</span>
+    <h2>Reserve Your Spot</h2>
+    <p>Charpai or table, weekends fill up fast. Fill out the slip and lock in your spot.</p>
+  </div>
+  <div class="parchi-wrap">
+    <form class="parchi" id="reserveForm" onsubmit="submitReservation(event)">
+      <h3>Booking Slip</h3>
+      <div class="row-2">
+        <div class="field">
+          <label>Name</label>
+          <input type="text" required placeholder="Your name" id="rName">
+        </div>
+        <div class="field">
+          <label>Phone</label>
+          <input type="tel" required placeholder="10-digit number" pattern="[0-9]{10}" id="rPhone">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Date</label>
+          <input type="date" required id="rDate">
+        </div>
+        <div class="field">
+          <label>Time</label>
+          <input type="time" required id="rTime" value="19:00">
+        </div>
+      </div>
+      <div class="field">
+        <label>How many guests?</label>
+        <select id="rGuests">
+          <option>2 guests</option>
+          <option>4 guests</option>
+          <option>6 guests</option>
+          <option>8+ guests (we'll confirm in advance)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Where would you like to sit?</label>
+        <div class="seat-choice">
+          <button type="button" class="active" data-seat="charpai" onclick="pickSeat(this)">Charpai</button>
+          <button type="button" data-seat="table" onclick="pickSeat(this)">Table</button>
+        </div>
+      </div>
+      <button class="parchi-submit" type="submit">Confirm Booking</button>
+    </form>
+    <div class="reserve-side">
+      <h4>Dhaba Timings</h4>
+      <ul>
+        <li>Open daily — 7 AM to 1 AM</li>
+        <li>Highway NH-8, Kilometre Stone 42</li>
+        <li>Truck parking available</li>
+        <li>Live dhol-tasha performance on Sundays</li>
+      </ul>
+      <h4 style="margin-top:26px">Need Help Deciding?</h4>
+      <p>Ask Chacha — bottom-left corner — he'll help with everything from spice levels to combos.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="f-logo">CHAUPAL</div>
+    <p>Highway ka asli zaika,<br>1985 se aapki thali mein.</p>
+  </div>
+  <div>
+    <h4 style="color:var(--marigold);font-family:'Baloo 2';margin-bottom:8px">Jaldi Pahuncho</h4>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reserve">Booking</a></li>
+      <li><a href="#" onclick="openChacha();return false;">Chacha AI</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4 style="color:var(--marigold);font-family:'Baloo 2';margin-bottom:8px">Sampark</h4>
+    <p>+91 98765 43210<br>hello@chaupaldhaba.in<br>NH-8, KM 42, Rajasthan</p>
+  </div>
+  <div class="f-bottom">© 2026 Chaupal Dhaba. Sab zaika reserved.</div>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="overlay" onclick="closeAllPanels()"></div>
+<button class="cart-fab" onclick="openCart()">🛒<span class="cart-badge" id="cartBadge">0</span></button>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Tera Order</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-summary">
+    <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">₹0</span></div>
+    <div class="sum-row"><span>GST (5%)</span><span id="sumGst">₹0</span></div>
+    <div class="sum-row total"><span>Total</span><span id="sumTotal">₹0</span></div>
+    <button class="checkout-btn" onclick="checkout()">Order Pakka Karo</button>
+  </div>
+</div>
+
+<!-- CHACHA CHAT -->
+<button class="chacha-fab" onclick="openChacha()">🧔 Chacha se Poocho</button>
+<div class="chacha-window" id="chachaWindow">
+  <div class="chacha-head">
+    <span>Chacha — Dhaba Guide</span>
+    <button onclick="closeChacha()" style="background:none;color:#241a0e;font-size:1.2rem;">✕</button>
+  </div>
+  <div class="chacha-body" id="chachaBody">
+    <div class="msg bot">Aa beta, baitho! Bhookh kaisi lagi hai — halka-fulka ya bhar-pet? Ya spicy kuch chahiye? Bata de, main sahi cheez suggest karta hoon.</div>
+  </div>
+  <div class="chacha-input">
+    <input type="text" id="chachaInput" placeholder="Type karo..." onkeydown="if(event.key==='Enter')sendChacha()">
+    <button onclick="sendChacha()">Bhej</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------------- Background scene setup ---------------- */
+const starsEl = document.getElementById('stars');
+for(let i=0;i<60;i++){
+  const s = document.createElement('div');
+  s.className='star';
+  s.style.left = Math.random()*100+'%';
+  s.style.top = Math.random()*55+'%';
+  s.style.animationDelay = (Math.random()*3)+'s';
+  starsEl.appendChild(s);
+}
+const bulbRow = document.getElementById('bulbRow');
+for(let i=0;i<22;i++){
+  const b = document.createElement('div');
+  b.className='bulb';
+  bulbRow.appendChild(b);
+}
+const smokeField = document.getElementById('smokeField');
+function spawnSmoke(){
+  const s = document.createElement('div');
+  s.className='smoke';
+  s.style.setProperty('--drift', (Math.random()*40-20)+'px');
+  s.style.left = (Math.random()*20-10)+'px';
+  smokeField.appendChild(s);
+  setTimeout(()=>s.remove(), 4200);
+}
+setInterval(spawnSmoke, 550);
+spawnSmoke();
+
+/* ---------------- Menu data ---------------- */
+const MENU = [
+  {id:'c1',cat:'chaat',emoji:'🥟',name:'Pani Puri',desc:'6 crispy puri, teekha pani, meetha chutney',price:60},
+  {id:'c2',cat:'chaat',emoji:'🥣',name:'Bhel Puri',desc:'Puffed rice, sev, pyaz, khatti-meethi chutney',price:70},
+  {id:'c3',cat:'chaat',emoji:'🍟',name:'Aloo Tikki Chaat',desc:'Crispy tikki, dahi, dono chutney, sev ke saath',price:80},
+  {id:'c4',cat:'chaat',emoji:'🍨',name:'Dahi Bhalla',desc:'Malai jaisa soft bhalla, thanda dahi, masala',price:90},
+  {id:'c5',cat:'chaat',emoji:'🥗',name:'Papdi Chaat',desc:'Crispy papdi, aloo, chana, dahi, chutney',price:85},
+  {id:'c6',cat:'chaat',emoji:'🍛',name:'Ragda Pattice',desc:'White peas ragda ke saath aloo pattice',price:95},
+
+  {id:'r1',cat:'rolls',emoji:'🌯',name:'Egg Roll',desc:'Do anda, pyaz, chutney, tawa paratha roll',price:90},
+  {id:'r2',cat:'rolls',emoji:'🧆',name:'Paneer Tikka Roll',desc:'Tandoori paneer, mint chutney, crunchy pyaz',price:120},
+  {id:'r3',cat:'rolls',emoji:'🍢',name:'Chicken Seekh Roll',desc:'Juicy seekh kebab roll, garam paratha',price:140},
+  {id:'r4',cat:'rolls',emoji:'🥔',name:'Aloo Roll',desc:'Masaledaar aloo bharwan, hari chutney',price:70},
+  {id:'r5',cat:'rolls',emoji:'🍖',name:'Mutton Roll',desc:'Slow-cooked mutton keema roll',price:160},
+
+  {id:'t1',cat:'tandoor',emoji:'🫓',name:'Tandoori Roti',desc:'Seedha tandoor se, garam garam',price:20},
+  {id:'t2',cat:'tandoor',emoji:'🧈',name:'Butter Naan',desc:'Makhan lagi soft naan',price:35},
+  {id:'t3',cat:'tandoor',emoji:'🧀',name:'Paneer Tikka',desc:'Marinated paneer, tandoor ki aanch mein',price:220},
+  {id:'t4',cat:'tandoor',emoji:'🍗',name:'Tandoori Chicken (Half)',desc:'Masala marinated, charcoal grilled',price:280},
+  {id:'t5',cat:'tandoor',emoji:'🍲',name:'Dal Makhani',desc:'Raat bhar dam pe pakayi kaali dal',price:180},
+  {id:'t6',cat:'tandoor',emoji:'🍢',name:'Seekh Kebab',desc:'Minced meat skewers, tandoor grilled',price:240},
+
+  {id:'d1',cat:'chai',emoji:'☕',name:'Kadak Chai',desc:'Dhaba style, kadak patti wali',price:20},
+  {id:'d2',cat:'chai',emoji:'🍵',name:'Masala Chai',desc:'Adrak-elaichi ke saath',price:25},
+  {id:'d3',cat:'chai',emoji:'🥛',name:'Thandai',desc:'Badam, elaichi, gulab ki thandi thandai',price:60},
+  {id:'d4',cat:'chai',emoji:'🍋',name:'Nimbu Pani',desc:'Taaza nींbू, kaala namak, thanda thanda',price:40},
+  {id:'d5',cat:'chai',emoji:'🥤',name:'Lassi',desc:'Malaidaar, meethi ya namkeen',price:70},
+
+  {id:'m1',cat:'combo',emoji:'🍱',name:'Dhaba Thali',desc:'2 sabzi, dal, roti, chawal, salad, papad',price:220},
+  {id:'m2',cat:'combo',emoji:'🫖',name:'Chai-Parantha Combo',desc:'2 aloo parantha, kadak chai',price:90},
+  {id:'m3',cat:'combo',emoji:'🥙',name:'Roll + Coke Combo',desc:'Koi bhi roll, chilled soft drink',price:150},
+  {id:'m4',cat:'combo',emoji:'🎉',name:'Family Feast',desc:'4 log ke liye — tandoor + chaat + drinks',price:799},
+];
+
+const CATS = [
+  {id:'all',label:'Sab Kuch'},
+  {id:'chaat',label:'Chaat'},
+  {id:'rolls',label:'Rolls'},
+  {id:'tandoor',label:'Tandoor'},
+  {id:'chai',label:'Chai & Drinks'},
+  {id:'combo',label:'Combo'},
+];
+
+let activeCat = 'all';
+const cart = {}; // id -> qty
+
+const tabsEl = document.getElementById('tabs');
+CATS.forEach(c=>{
+  const t = document.createElement('button');
+  t.className = 'tab' + (c.id==='all'?' active':'');
+  t.textContent = c.label;
+  t.onclick = ()=>{
+    activeCat = c.id;
+    document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
+    t.classList.add('active');
+    renderMenu();
+  };
+  tabsEl.appendChild(t);
+});
+
+function renderMenu(){
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = '';
+  const items = MENU.filter(m => activeCat==='all' || m.cat===activeCat);
+  items.forEach(item=>{
+    const card = document.createElement('div');
+    card.className = 'thali-card';
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-emoji">${item.emoji}</div>
+        <div class="card-price">₹${item.price}</div>
+      </div>
+      <h3>${item.name}</h3>
+      <p>${item.desc}</p>
+      <div class="card-action" data-id="${item.id}"></div>
+    `;
+    // 3D tilt
+    card.addEventListener('mousemove', (e)=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width - 0.5;
+      const y = (e.clientY - r.top)/r.height - 0.5;
+      card.style.transform = `rotateY(${x*12}deg) rotateX(${-y*12}deg) translateZ(4px)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform = 'rotateY(0) rotateX(0)'; });
+    grid.appendChild(card);
+    renderCardAction(item.id);
+  });
+}
+
+function renderCardAction(id){
+  const el = document.querySelector(`.card-action[data-id="${id}"]`);
+  if(!el) return;
+  const qty = cart[id] || 0;
+  if(qty === 0){
+    el.innerHTML = `<button class="add-btn">+ Add Karo</button>`;
+    el.querySelector('button').onclick = ()=>{ cart[id]=1; renderCardAction(id); updateCartUI(); };
+  } else {
+    el.innerHTML = `
+      <div class="qty-row">
+        <button data-act="minus">−</button>
+        <span>${qty}</span>
+        <button data-act="plus">+</button>
+      </div>`;
+    el.querySelector('[data-act="minus"]').onclick = ()=>{ cart[id]=Math.max(0,cart[id]-1); if(cart[id]===0) delete cart[id]; renderCardAction(id); updateCartUI(); };
+    el.querySelector('[data-act="plus"]').onclick = ()=>{ cart[id]++; renderCardAction(id); updateCartUI(); };
+  }
+}
+
+function updateCartUI(){
+  const count = Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cartBadge').textContent = count;
+  const itemsEl = document.getElementById('cartItems');
+  itemsEl.innerHTML = '';
+  let subtotal = 0;
+  const ids = Object.keys(cart);
+  if(ids.length===0){
+    itemsEl.innerHTML = `<div class="cart-empty">Abhi kuch add nahi kiya. Menu se kuch chun lo!</div>`;
+  }
+  ids.forEach(id=>{
+    const item = MENU.find(m=>m.id===id);
+    const qty = cart[id];
+    subtotal += item.price*qty;
+    const row = document.createElement('div');
+    row.className='cart-item';
+    row.innerHTML = `
+      <div>
+        <div class="ci-name">${item.emoji} ${item.name}</div>
+        <div class="ci-price">₹${item.price} x ${qty}</div>
+      </div>
+      <div class="ci-controls">
+        <button data-act="minus">−</button>
+        <span class="mono">${qty}</span>
+        <button data-act="plus">+</button>
+      </div>`;
+    row.querySelector('[data-act="minus"]').onclick=()=>{ cart[id]=Math.max(0,cart[id]-1); if(cart[id]===0)delete cart[id]; updateCartUI(); renderCardAction(id); };
+    row.querySelector('[data-act="plus"]').onclick=()=>{ cart[id]++; updateCartUI(); renderCardAction(id); };
+    itemsEl.appendChild(row);
+  });
+  const gst = subtotal*0.05;
+  const total = subtotal+gst;
+  document.getElementById('sumSubtotal').textContent = '₹'+subtotal.toFixed(0);
+  document.getElementById('sumGst').textContent = '₹'+gst.toFixed(0);
+  document.getElementById('sumTotal').textContent = '₹'+total.toFixed(0);
+}
+
+renderMenu();
+updateCartUI();
+
+/* ---------------- Cart drawer ---------------- */
+function openCart(){
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('overlay').classList.add('show');
+}
+function closeCart(){
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+function closeAllPanels(){
+  closeCart();
+  closeChacha();
+}
+function checkout(){
+  const count = Object.values(cart).reduce((a,b)=>a+b,0);
+  if(count===0){ showToast('Pehle kuch order toh karo!'); return; }
+  const orderNo = Math.floor(1000+Math.random()*9000);
+  showToast(`Order #${orderNo} pakka ho gaya! Thodi der mein garam garam pahunchega.`);
+  Object.keys(cart).forEach(k=>delete cart[k]);
+  updateCartUI();
+  renderMenu();
+  closeCart();
+}
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3200);
+}
+
+/* ---------------- Reservation ---------------- */
+let selectedSeat = 'charpai';
+function pickSeat(btn){
+  document.querySelectorAll('.seat-choice button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedSeat = btn.dataset.seat;
+}
+function submitReservation(e){
+  e.preventDefault();
+  const name = document.getElementById('rName').value;
+  const date = document.getElementById('rDate').value;
+  const time = document.getElementById('rTime').value;
+  const guests = document.getElementById('rGuests').value;
+  showToast(`${name}, your ${selectedSeat==='charpai'?'charpai':'table'} is booked for ${date||'today'} at ${time} (${guests})!`);
+  e.target.reset();
+  document.getElementById('rTime').value='19:00';
+}
+
+/* ---------------- Chacha AI chat ---------------- */
+function openChacha(){
+  document.getElementById('chachaWindow').classList.add('open');
+}
+function closeChacha(){
+  document.getElementById('chachaWindow').classList.remove('open');
+}
+
+const menuSummary = MENU.map(m=>`${m.name} (₹${m.price}, ${m.cat})`).join(', ');
+let chachaHistory = [];
+
+async function sendChacha(){
+  const input = document.getElementById('chachaInput');
+  const text = input.value.trim();
+  if(!text) return;
+  const body = document.getElementById('chachaBody');
+
+  const userMsg = document.createElement('div');
+  userMsg.className='msg user';
+  userMsg.textContent = text;
+  body.appendChild(userMsg);
+  chachaHistory.push({role:'user', content:text});
+  input.value='';
+  body.scrollTop = body.scrollHeight;
+
+  const typing = document.createElement('div');
+  typing.className='msg bot';
+  typing.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
+  body.appendChild(typing);
+  body.scrollTop = body.scrollHeight;
+
+  try{
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1000,
+        system: `Tum ho "Chacha", Chaupal dhaba ke buddhe, pyaare, mazakiya dhaba-malik. Hinglish mein baat karo, garmjoshi se, thoda mazakiya andaaz mein, jaise ek dhaba wala uncle apne customer se baat karta hai. Tumhara kaam hai customer ki mood, bhookh, ya spice-preference sun kar menu se sahi dish suggest karna. Yeh hai poora menu: ${menuSummary}. Jawaab CHOTA rakho — 2-3 sentences, chat bubble ke liye. Dish suggest karte waqt naam aur price zaroor batao.`,
+        messages: chachaHistory
+      })
+    });
+    const data = await response.json();
+    typing.remove();
+    const textBlocks = (data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\\n');
+    const reply = textBlocks || "Arre beta, thodi gadbad ho gayi. Phir se pooch le!";
+    const botMsg = document.createElement('div');
+    botMsg.className='msg bot';
+    botMsg.textContent = reply;
+    body.appendChild(botMsg);
+    chachaHistory.push({role:'assistant', content:reply});
+  }catch(err){
+    typing.remove();
+    const botMsg = document.createElement('div');
+    botMsg.className='msg bot';
+    botMsg.textContent = "Arre beta, abhi connection mein gadbad hai. Thodi der baad try karo!";
+    body.appendChild(botMsg);
+  }
+  body.scrollTop = body.scrollHeight;
+}
+</script>
+</body>
+</html>
